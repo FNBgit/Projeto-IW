@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Merenda - Avaliações</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Barra de navegação -->
+    <header class="navbar">
+        <nav aria-label="Barra de navegação">
+            <ul class="navbar-list">
+                <li class="navbar-item"><a href="index.html" class="navbar-link">Início</a></li>
+                <li class="navbar-item"><a href="avaliacoes.html" class="navbar-link ativo">Avaliações</a></li>
+            </ul>
+        </nav>
+        <div class="usuario-area">
+            <span id="nome-usuario-nav">Usuário</span>
+            <div class="avatar-circulo" aria-hidden="true"></div>
+            <a href="login.html" id="btn-auth-nav" class="entrar">Entrar</a>
+        </div>  
+    </header>
+
+    <main>
+        <section class="container-titulo">
+            <h1>Avaliações</h1>
+            <p>Confira a opinião dos alunos sobre o cardápio escolar.</p>
+        </section>
+
+        <section class="avaliacoes">
+            <!-- Barra superior da seção com botão animado -->
+            <div class="topo-avaliacoes">
+                <h2>Avaliações recentes</h2>
+                <a href="nova-avaliacao.html" class="btn-animado btn-link">+ Nova Avaliação</a>
+            </div>
+
+            <!-- Lista de cards de avaliação -->
+            <div class="avaliacoes-list">
+                
+                <!-- Card de Avaliação 1 -->
+                <article class="avaliacao-item">
+                    <div class="avaliacao-cabecalho">
+                        <div class="autor-info">
+                            <div class="avatar-avaliador" aria-hidden="true"></div>
+                            <div>
+                                <h3>Luis Felipe</h3>
+                                <span class="prato-avaliado">Segunda-feira • Frango assado</span>
+                            </div>
+                        </div>
+                        <span class="estrela" aria-label="5 de 5 estrelas">★★★★★</span>
+                    </div>
+                    <div class="avaliacao-comentario">
+                        <p>Estava muito bem temperado e bem quente! Mas por mim poderia ter pastel no cardápio.</p>
+                    </div>
+                </article>
+
+                <!-- Card de Avaliação 2 -->
+                <article class="avaliacao-item">
+                    <div class="avaliacao-cabecalho">
+                        <div class="autor-info">
+                            <div class="avatar-avaliador" aria-hidden="true"></div>
+                            <div>
+                                <h3>Mariana Costa</h3>
+                                <span class="prato-avaliado">Terça-feira • Arroz Carreteiro</span>
+                            </div>
+                        </div>
+                        <span class="estrela" aria-label="4 de 5 estrelas">★★★★☆</span>
+                    </div>
+                    <div class="avaliacao-comentario">
+                        <p>Gostei bastante do almoço de terça, só acho que poderia ter um pouco mais de carne.</p>
+                    </div>
+                </article>
+
+                <!-- Card de Avaliação 3 -->
+                <article class="avaliacao-item">
+                    <div class="avaliacao-cabecalho">
+                        <div class="autor-info">
+                            <div class="avatar-avaliador" aria-hidden="true"></div>
+                            <div>
+                                <h3>Pedro Henrique</h3>
+                                <span class="prato-avaliado">Quarta-feira • Feijoada</span>
+                            </div>
+                        </div>
+                        <span class="estrela" aria-label="5 de 5 estrelas">★★★★★</span>
+                    </div>
+                    <div class="avaliacao-comentario">
+                        <p>Melhor merenda da semana! O feijão estava perfeito.</p>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+    </main>
+
+    <!-- Script para manter o usuário logado no topo -->
+    <script>
+        const usuarioSalvo = localStorage.getItem('usuarioLogado');
+        const spanNome = document.getElementById('nome-usuario-nav');
+        const btnAuth = document.getElementById('btn-auth-nav');
+
+        if (usuarioSalvo) {
+            spanNome.textContent = usuarioSalvo;
+            btnAuth.textContent = 'Sair';
+            btnAuth.href = '#';
+
+            btnAuth.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('usuarioLogado');
+                window.location.reload();
+            });
+        }
+    </script>
+</body>
+</html>

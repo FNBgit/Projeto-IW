@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Merenda - Login</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Barra de navegação -->
+    <header class="navbar">
+        <nav aria-label="Barra de navegação">
+            <ul class="navbar-list">
+                <li class="navbar-item"><a href="index.html" class="navbar-link">Início</a></li>
+                <li class="navbar-item"><a href="avaliacoes.html" class="navbar-link">Avaliações</a></li>
+            </ul>
+        </nav>
+        <div class="usuario-area">
+            <span id="nome-usuario-nav">Usuário</span>
+            <div class="avatar-circulo" aria-hidden="true"></div>
+            <a href="login.html" id="btn-auth-nav" class="entrar">Entrar</a>
+        </div>  
+    </header>
+
+    <main>
+        <section class="container-login">
+            <h1>Login</h1>
+            <p>Faça login para acessar o sistema.</p>  
+
+            <form id="form-login" class="login-form">
+                <label for="usuario">Usuário:</label>
+                <input type="text" id="usuario" name="usuario" placeholder="Digite seu usuário ou e-mail" required>
+
+                <label for="senha">Senha:</label>
+                <input type="password" id="senha" name="senha" placeholder="Digite sua senha" required>
+
+                <div class="botoes-login">
+                    <a href="index.html" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-animado">Entrar</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- salvar o login no navegador -->
+    <script>
+        const formLogin = document.getElementById('form-login');
+
+        formLogin.addEventListener('submit', function(evento) {
+            evento.preventDefault(); // Evita recarregar a página com erro
+
+            const nomeDigitado = document.getElementById('usuario').value.trim();
+
+            if (nomeDigitado !== "") {
+                // Salva o nome do usuário na memória do navegador
+                localStorage.setItem('usuarioLogado', nomeDigitado);
+                // Redireciona para a página inicial
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+</body>
+</html>

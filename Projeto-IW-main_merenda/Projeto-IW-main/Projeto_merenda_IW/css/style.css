@@ -1,0 +1,796 @@
+:root {
+  --bg: #fffdf9;               /* Fundo */
+  --bg-navbar: #1b4332;        /* Barra superior */
+  --bg-navbar-ativo: #183428;  /* Aba ativa barra superior */
+  --bg-navbar-mouse: #183428;  /* Passar o mouse */
+  --bg-container: #a3b8ae;     /* Cards e modais */
+  --bg-card-ativo: #2e644b;    /* Verde médio ("Segunda" selecionada) */
+  --bg-card-mouse: #2e644b;    /* Verde destacado ao passar o mouse */
+  --btn-orange: #d95d00;       /* Laranja dos botões de ação */
+  --btn-orange-mouse: #b84f00; /* Laranja mais escuro no hover */
+  --preto: #111111;            /* Preto para textos */
+  --branco: #ffffff;           /* Branco para textos */
+  --estrela-cor: #f5b400;      /* Douradinho das estrelas */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: var(--bg);
+    color: var(--preto);
+    line-height: 1.6;
+    padding-bottom: 50px;
+}
+
+/* ================= BARRA DE NAVEGAÇÃO ================= */
+.navbar {
+    background-color: var(--bg-navbar);
+    color: var(--branco);
+    padding: 16px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+.navbar-list {
+    list-style: none;
+    display: flex;
+    gap: 15px;
+}
+
+.navbar a {
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    border-radius: 10px;
+    transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.navbar a:hover,
+.navbar a.ativo {
+    background-color: var(--bg-navbar-ativo);
+    color: #e2ece7;
+}
+
+.usuario-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 500;
+}
+
+.avatar-circulo {
+    width: 28px;
+    height: 28px;
+    background-color: var(--branco);
+    border-radius: 50%;
+}
+
+/* ================= TÍTULO PRINCIPAL ================= */
+.container-titulo {
+    max-width: 900px;
+    margin: 40px auto 30px;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+.container-titulo h1 {
+    font-size: 40px;
+    color: var(--bg-navbar);
+    margin-bottom: 6px;
+}
+
+.container-titulo p {
+    font-size: 16px;
+    color: #555555;
+}
+
+/* ================= SEÇÃO DO CARDÁPIO ================= */
+.cardapio {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.cardapio h2 {
+    font-size: 20px;
+    color: var(--preto);
+    margin-bottom: 12px;
+}
+
+.dia-radio {
+    display: none;
+}
+
+/* Barra com os 5 dias da semana */
+.cardapio-tabela {
+    display: flex;
+    gap: 12px;
+    background-color: var(--bg-container);
+    padding: 12px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+.dia {
+    background-color: var(--bg);
+    padding: 18px 10px;
+    border-radius: 14px;
+    text-align: center;
+    font-weight: 600;
+    cursor: pointer;
+    flex: 1;
+    transition: transform 0.2s ease, background-color 0.25s ease, color 0.25s ease, box-shadow 0.2s ease;
+}
+
+.dia:hover {
+    background-color: var(--bg-card-mouse);
+    color: var(--branco);
+    transform: translateY(-2px);
+}
+
+/* Dia selecionado */
+#segunda:checked ~ .cardapio-tabela label[for="segunda"],
+#terca:checked ~ .cardapio-tabela label[for="terca"],
+#quarta:checked ~ .cardapio-tabela label[for="quarta"],
+#quinta:checked ~ .cardapio-tabela label[for="quinta"],
+#sexta:checked ~ .cardapio-tabela label[for="sexta"] {
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+    box-shadow: 0 4px 10px rgba(46, 100, 75, 0.35);
+}
+
+/* ================= DETALHES DO PRATO ================= */
+.detalhes-container {
+    background-color: var(--bg-container);
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+}
+
+.detalhe-dia {
+    display: none;
+    animation: surgirSuave 0.35s ease;
+}
+
+@keyframes surgirSuave {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+#segunda:checked ~ .detalhes-container .detalhe-segunda,
+#terca:checked ~ .detalhes-container .detalhe-terca,
+#quarta:checked ~ .detalhes-container .detalhe-quarta,
+#quinta:checked ~ .detalhes-container .detalhe-quinta,
+#sexta:checked ~ .detalhes-container .detalhe-sexta {
+    display: block;
+}
+
+/* Foto ao lado do texto (igual ao protótipo) */
+.conteudo-prato {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.img-prato img {
+    width: 220px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 18px;
+    background-color: var(--bg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.img-prato img:hover {
+    transform: scale(1.03);
+}
+
+.texto-prato h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+    color: var(--preto);
+}
+
+.texto-prato p {
+    font-size: 16px;
+    color: #1f2924;
+}
+
+/* ================= BOTÕES COM ANIMAÇÃO ================= */
+.btn-animado,
+button {
+    display: inline-block;
+    background-color: var(--btn-orange);
+    color: var(--branco);
+    border: none;
+    border-radius: 25px;
+    padding: 11px 28px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    box-shadow: 0 4px 10px rgba(217, 93, 0, 0.3);
+    transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1),
+                background-color 0.25s ease,
+                box-shadow 0.25s ease;
+}
+
+/* Remove a setinha padrão feia do <summary> */
+summary.btn-animado::-webkit-details-marker {
+    display: none;
+}
+
+.btn-animado:hover,
+button:hover {
+    background-color: var(--btn-orange-mouse);
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 7px 16px rgba(217, 93, 0, 0.45);
+}
+
+.btn-animado:active,
+button:active {
+    transform: translateY(1px) scale(0.98);
+    box-shadow: 0 2px 6px rgba(217, 93, 0, 0.3);
+}
+
+/* ================= ÁREA DE AVALIAÇÃO ================= */
+.detalhe-dia details {
+    margin-top: 18px;
+    text-align: right; /* Alinha o botão laranja na direita como no protótipo */
+}
+
+.avaliacao-prato {
+    margin-top: 16px;
+    padding: 22px;
+    background-color: var(--bg);
+    border-radius: 16px;
+    text-align: left;
+    border: 2px solid var(--bg-card-ativo);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    animation: surgirSuave 0.3s ease;
+}
+
+.avaliacao-prato h3 {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--bg-navbar);
+    margin-bottom: 12px;
+}
+
+.estrela {
+    color: var(--estrela-cor);
+    font-size: 20px;
+    letter-spacing: 2px;
+}
+
+.avaliacao-prato label {
+    display: block;
+    font-weight: 600;
+    margin: 12px 0 6px;
+    color: var(--bg-navbar);
+}
+
+.avaliacao-prato input,
+.avaliacao-prato textarea,
+.avaliacao-prato select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1.5px solid #cbd6d0;
+    background-color: #f8faf9;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avaliacao-prato input:focus,
+.avaliacao-prato textarea:focus,
+.avaliacao-prato select:focus {
+    outline: none;
+    border-color: var(--bg-card-ativo);
+    box-shadow: 0 0 0 3px rgba(46, 100, 75, 0.18);
+}
+
+.avaliacao-prato button {
+    margin-top: 14px;
+}
+
+/* ================= (CELULAR) ================= */
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 20px;
+    }
+
+    .cardapio-tabela {
+        flex-wrap: wrap;
+    }
+
+    .conteudo-prato {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .img-prato img {
+        width: 100%;
+        max-width: 280px;
+    }
+
+    .detalhe-dia details {
+        text-align: center;
+    }
+}
+/* ================= TELA DE LOGIN ================= */
+.container-login {
+    max-width: 440px;
+    margin: 60px auto;
+    padding: 35px 30px;
+    background-color: var(--bg-container);
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    animation: surgirSuave 0.35s ease;
+}
+
+.container-login h1 {
+    text-align: center;
+    color: var(--bg-navbar);
+    font-size: 32px;
+    margin-bottom: 6px;
+}
+
+.container-login p {
+    text-align: center;
+    color: #1f2924;
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+.login-form label {
+    display: block;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 6px;
+}
+
+.login-form input {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background-color: var(--bg);
+    font-size: 15px;
+    margin-bottom: 18px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.login-form input:focus {
+    outline: none;
+    border-color: var(--bg-card-ativo);
+    box-shadow: 0 0 0 3px rgba(46, 100, 75, 0.2);
+}
+
+.botoes-login {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.botoes-login button,
+.btn-cancelar {
+    flex: 1;
+    text-align: center;
+    padding: 12px 20px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+    transition: transform 0.2s ease, background-color 0.25s ease, box-shadow 0.2s ease;
+}
+
+.btn-cancelar {
+    background-color: var(--bg);
+    color: var(--bg-navbar);
+    border: 2px solid var(--bg-navbar);
+}
+
+.btn-cancelar:hover {
+    background-color: #e6ece8;
+    transform: translateY(-2px);
+}
+/* ================= PÁGINA DE AVALIAÇÕES ================= */
+.avaliacoes {
+    max-width: 850px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.topo-avaliacoes {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.topo-avaliacoes h2 {
+    font-size: 20px;
+    color: var(--preto);
+    margin: 0;
+}
+
+.btn-link {
+    text-decoration: none;
+}
+
+.avaliacoes-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.avaliacao-item {
+    background-color: var(--bg-container);
+    padding: 22px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    animation: surgirSuave 0.35s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avaliacao-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.avaliacao-cabecalho {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.autor-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.avatar-avaliador {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: var(--bg-card-ativo);
+    border: 2px solid var(--bg);
+}
+
+.autor-info h3 {
+    font-size: 17px;
+    color: var(--preto);
+    margin: 0;
+}
+
+.prato-avaliado {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--bg-navbar);
+}
+
+.avaliacao-comentario {
+    background-color: var(--bg);
+    padding: 15px 18px;
+    border-radius: 14px;
+    color: #222222;
+    font-size: 15px;
+}
+/* ================= FORMULÁRIO NOVA AVALIAÇÃO ================= */
+.container-nova-avaliacao {
+    max-width: 540px;
+    margin: 50px auto;
+    padding: 35px 30px;
+    background-color: var(--bg-container);
+    border-radius: 22px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    animation: surgirSuave 0.35s ease;
+}
+
+.container-nova-avaliacao h1 {
+    text-align: center;
+    color: var(--bg-navbar);
+    font-size: 30px;
+    margin-bottom: 6px;
+}
+
+.container-nova-avaliacao p {
+    text-align: center;
+    color: #1f2924;
+    margin-bottom: 24px;
+    font-size: 15px;
+}
+
+.avaliacao-form label {
+    display: block;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 6px;
+}
+
+.avaliacao-form select,
+.avaliacao-form textarea {
+    width: 100%;
+    padding: 13px 16px;
+    border: 2px solid transparent;
+    border-radius: 16px;
+    background-color: var(--bg);
+    font-family: inherit;
+    font-size: 15px;
+    margin-bottom: 18px;
+    transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.avaliacao-form select:focus,
+.avaliacao-form textarea:focus {
+    outline: none;
+    border-color: var(--bg-card-ativo);
+    box-shadow: 0 0 0 3px rgba(46, 100, 75, 0.2);
+}
+/* ================= SEÇÕES EXTRAS DA TELA INICIAL ================= */
+.extras-inicio {
+    max-width: 850px;
+    margin: 35px auto 20px;
+    padding: 0 20px;
+}
+
+.grade-destaques {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 24px;
+}
+
+.card-info {
+    background-color: var(--bg-container);
+    padding: 22px 20px;
+    border-radius: 18px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-info:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.12);
+}
+
+.etiqueta-info {
+    display: inline-block;
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+    font-size: 12px;
+    font-weight: bold;
+    padding: 4px 12px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.card-info h3 {
+    font-size: 18px;
+    color: var(--preto);
+    margin-bottom: 8px;
+}
+
+.card-info p,
+.lista-horarios {
+    font-size: 14px;
+    color: #1f2924;
+}
+
+.lista-horarios {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* Banner de chamada para avaliações */
+.banner-avaliacoes {
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+    padding: 25px 28px;
+    border-radius: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    box-shadow: 0 6px 16px rgba(46, 100, 75, 0.25);
+}
+
+.banner-avaliacoes h3 {
+    color: var(--branco);
+    font-size: 20px;
+    margin-bottom: 4px;
+}
+
+.banner-avaliacoes p {
+    color: #e2ece7;
+    font-size: 14px;
+}
+
+/* ================= RODAPÉ ================= */
+body {
+    padding-bottom: 0; /* Remove espaço branco abaixo do rodapé */
+}
+
+.rodape {
+    background-color: var(--bg-navbar);
+    color: var(--branco);
+    text-align: center;
+    padding: 24px 20px;
+    margin-top: 50px;
+    font-size: 14px;
+}
+
+.rodape span {
+    display: block;
+    color: #c8d5ce;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Responsivo para celular */
+@media (max-width: 768px) {
+    .grade-destaques {
+        grid-template-columns: 1fr;
+    }
+
+    .banner-avaliacoes {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ================= LAYOUT EM 3 COLUNAS ALINHADAS ================= */
+.layout-principal {
+    width: 96%;
+    max-width: 1400px;
+    margin: 0 auto 40px;
+    display: grid;
+    grid-template-columns: 240px 1fr 240px; /* Esquerda | Centro Largo | Direita */
+    gap: 24px;
+    align-items: start;
+}
+
+.layout-principal .cardapio {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    min-width: 0; /* Impede que o cardápio empurre a coluna da direita para fora */
+}
+
+/* Ajusta os 5 botões da semana para caberem confortáveis no meio */
+.cardapio-tabela {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+}
+
+.dia {
+    padding: 14px 6px;
+    font-size: 14px;
+}
+
+/* ================= COLUNAS LATERAIS (ESQUERDA E DIREITA) ================= */
+.painel-lateral {
+    width: 100%;
+    min-width: 0;
+}
+
+.painel-lateral h2 {
+    font-size: 18px;
+    color: var(--bg-navbar);
+    margin-bottom: 12px;
+}
+
+.card-lateral {
+    background-color: var(--bg-container);
+    padding: 16px;
+    border-radius: 16px;
+    margin-bottom: 14px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card-lateral:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 16px rgba(0, 0, 0, 0.12);
+}
+
+.topo-card-lateral {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 6px;
+}
+
+.etiqueta-info {
+    display: inline-block;
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+    font-size: 11px;
+    font-weight: bold;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+}
+
+.card-lateral h3 {
+    font-size: 16px;
+    color: var(--preto);
+    margin-bottom: 5px;
+}
+
+.card-lateral p {
+    font-size: 13px;
+    color: #1f2924;
+    line-height: 1.4;
+}
+
+.lista-horarios {
+    list-style: none;
+    font-size: 13px;
+    color: #1f2924;
+}
+
+.lista-horarios li {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(27, 67, 50, 0.15);
+}
+
+.lista-horarios li:last-child {
+    border-bottom: none;
+}
+
+.card-destaque-verde {
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+}
+
+.card-destaque-verde h3 {
+    color: var(--branco);
+}
+
+.card-destaque-verde p {
+    color: #e2ece7;
+    margin-bottom: 12px;
+}
+
+.btn-full {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 10px 14px;
+    font-size: 14px;
+}
+
+/* Só empilha em telas bem pequenas (celular) */
+@media (max-width: 850px) {
+    .layout-principal {
+        grid-template-columns: 1fr;
+    }
+}
