@@ -1,0 +1,339 @@
+/* Variáveis e formatação padrão */
+
+:root {
+  --bg: #fffdf9;        /* Fundo */
+  --bg-navbar: #1b4332;      /* Barra superior */
+  --bg-navbar-ativo: #183428; /* Aba ativa barra superior */
+  --bg-navbar-mouse: #183428; /* Passar o mouse */
+  --bg-container: #a3b8ae;   /* cards e modais */
+  --bg-card-ativo: #2e644b; /* Verde médio (ex: "Segunda" selecionada) */
+  --bg-card-mouse: #2e644b; /* Verde destacado quando passar o mouse no card */
+  --btn-orange: #d95d00;     /* Laranja dos botões de ação */
+  --btn-orange-mouse: #b84f00; /*Laranja mais escuro quando passar o mouse */
+  --preto: #111111; /* Preto para textos */
+  --branco: #ffffff; /* Branco para textos */
+  --estrela-cor: #f5b400; /*Douradinho das estrelas de avaliação */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar-list {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar-list li {
+        margin: 0.5rem 0;
+    }
+
+    .cardapio-tabela {
+        flex-wrap: wrap;
+    }
+}
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif, sans-serif;
+    background-color: var(--bg);
+    color: var(--preto);
+    line-height: 1.6; 
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .navbar-list {
+        flex-direction: column;
+        width: 100%;
+    }
+
+    .navbar-list li {
+        margin: 0.5rem 0;
+    }
+}
+
+/* Estilização da barra de navegação */
+
+.navbar {
+    background-color: var(--bg-navbar);
+    color: var(--branco);
+    padding: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.navbar a {
+    color: var(--branco);
+    text-decoration: none;
+    margin: 0 1rem;
+    font-weight: bold;
+}
+
+.navbar a:hover {
+    color: #c8d5ce;
+}
+
+.navbar {
+    padding: 18px 35px;
+}
+
+.navbar-list {
+    list-style: none;
+    display: flex;
+}
+.usuario-area {
+    display: flex;
+    align-items: center;
+}
+.container-titulo {
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 30px;
+    text-align: center;
+}
+
+.container-titulo h1 {
+    font-size: 38px;
+    color: var(--bg-navbar);
+    margin-bottom: 10px;
+}
+
+.container-titulo p {
+    font-size: 17px;
+    color: #555555;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 1rem;
+    background-color: var(--bg-container);
+    border-radius: 8px;
+}
+
+.container h1 {
+    text-align: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin-bottom: 1rem;
+}
+
+.container p {
+    margin-bottom: 2rem;
+}  
+
+/* Títulos */
+h1, h2, h3 {
+    color: var(--preto);
+    margin-bottom: 10px;
+}
+
+/* Botões */
+button {
+    background-color: var(--btn-orange);
+    color: var(--branco);
+    border: none;
+    border-radius: 20px;
+    padding: 10px 25px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: var(--btn-orange-mouse);
+}
+
+/* Cards */
+.card {
+    background-color: var(--bg);
+    border-radius: 15px;
+    padding: 20px;
+}
+
+/* Cards dos dias da semana */
+.dias-semana {
+    display: flex;
+    gap: 10px;
+    background-color: var(--bg-container);
+    padding: 10px;
+    border-radius: 15px;
+}
+
+.dia {
+    background-color: var(--bg);
+    flex: 1;
+    padding: 25px 10px;
+    text-align: center;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.dia:hover,
+.dia.ativo {
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+}
+
+/* Área dos pratos */
+.pratos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* Imagens dos pratos */
+.pratos img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* Formulários e janelas */
+.modal {
+    background-color: var(--bg-container);
+    padding: 25px;
+    border-radius: 15px;
+    max-width: 450px;
+    margin: auto;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+/* Campos */
+input, textarea, select {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 15px;
+    margin-bottom: 12px;
+}
+
+/* Avaliações */
+.estrela {
+    color: var(--estrela-cor);
+    font-size: 22px;
+}
+
+.cardapio {
+    display: block;
+    margin-top: 20px;
+}
+
+.cardapio-item {
+    background-color: var(--bg);
+    border-radius: 12px;
+    padding: 15px;
+    flex: 1 1 calc(50% - 15px);
+    box-sizing: border-box;
+}
+
+article {
+    margin-bottom: 20px;
+}
+
+/* Seleção dos dias da semana */
+
+.dia-radio {
+    display: none;
+}
+
+.cardapio-tabela {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.dia {
+    background-color: var(--bg);
+    padding: 15px;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    flex: 1;
+}
+
+.dia:hover {
+    background-color: var(--bg-card-mouse);
+    color: var(--branco);
+}
+
+/* Dia selecionado */
+
+#segunda:checked ~ .cardapio-tabela label[for="segunda"],
+#terca:checked ~ .cardapio-tabela label[for="terca"],
+#quarta:checked ~ .cardapio-tabela label[for="quarta"],
+#quinta:checked ~ .cardapio-tabela label[for="quinta"],
+#sexta:checked ~ .cardapio-tabela label[for="sexta"] {
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+}
+
+/* Mostrar o cardápio do dia selecionado */
+
+.detalhe-dia {
+    display: none;
+}
+
+#segunda:checked ~ .detalhes-container .detalhe-segunda,
+#terca:checked ~ .detalhes-container .detalhe-terca,
+#quarta:checked ~ .detalhes-container .detalhe-quarta,
+#quinta:checked ~ .detalhes-container .detalhe-quinta,
+#sexta:checked ~ .detalhes-container .detalhe-sexta {
+    display: block;
+}
+
+/* Imagens do cardápio */
+
+.detalhe-dia img {
+    width: 250px;
+    height: 170px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Área de detalhes */
+
+.detalhes-container {
+    background-color: var(--bg-container);
+    padding: 20px;
+    border-radius: 10px;
+}
+.detalhe-dia details {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: var(--bg);
+    border-radius: 10px;
+}
+
+.detalhe-dia summary {
+    cursor: pointer;
+    color: var(--bg-navbar);
+    font-weight: bold;
+}
+
+.avaliacao-prato {
+    margin-top: 15px;
+    padding: 15px;
+    background-color: #e8eee9;
+    border-radius: 10px;
+}
+
+.avaliacao-prato label {
+    display: block;
+    margin-top: 10px;
+}
+
+.avaliacao-prato button {
+    margin-top: 10px;
+}
