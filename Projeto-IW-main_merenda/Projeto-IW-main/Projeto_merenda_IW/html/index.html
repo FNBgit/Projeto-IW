@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-    <!-- Barra de navegação -->
+     <!--Barra de navegação -->
     <header class="navbar">
         <nav aria-label="Barra de navegação">
             <ul class="navbar-list">
@@ -16,10 +16,12 @@
             </ul>
         </nav>
         <div class="usuario-area">
-            <span id="nome-usuario-nav">Usuário</span>
-            <div class="avatar-circulo" aria-hidden="true"></div>
+            <a href="perfil.html" class="link-perfil-nav">
+                <span id="nome-usuario-nav">Usuário</span>
+                <div class="avatar-circulo" aria-hidden="true"></div>
+            </a>
             <a href="login.html" id="btn-auth-nav" class="entrar">Entrar</a>
-        </div>  
+        </div>
     </header>
 
     <main>
@@ -28,10 +30,10 @@
             <p>Sistema Digital de Cardápio e Avaliação Escolar</p>
         </section>
 
-        <!-- Grade principal em 3 colunas (Esquerda | Centro | Direita) -->
+         <!--Grade principal em 3 colunas Esquerda | Centro | Direita--> 
         <div class="layout-principal">
 
-            <!-- COLUNA 1 (ESQUERDA): NUTRIÇÃO & DICAS -->
+             <!--COLUNA 1 ESQUERDA: NUTRIÇÃO & DICAS-->
             <aside class="painel-lateral">
                 <h2>Nutrição & Dicas</h2>
 
@@ -55,7 +57,7 @@
                 </div>
             </aside>
 
-            <!-- COLUNA 2 (CENTRO): CARDÁPIO SEMANAL -->
+             <!--COLUNA 2 CENTRO: CARDÁPIO SEMANA-->
             <section class="cardapio">
                 <h2>Cardápio semanal</h2>
 
@@ -75,7 +77,7 @@
 
                 <div class="painel-container detalhes-container">
                     
-                    <!-- Segunda -->
+                     <!--Segunda--> 
                     <article class="detalhe-dia detalhe-segunda">
                         <div class="conteudo-prato">
                             <div class="img-prato">
@@ -109,7 +111,7 @@
                         </details>
                     </article>
 
-                    <!-- Terça -->
+                     <!--Terça--> 
                     <article class="detalhe-dia detalhe-terca">
                         <div class="conteudo-prato">
                             <div class="img-prato">
@@ -143,7 +145,7 @@
                         </details>
                     </article>
 
-                    <!-- Quarta -->
+                     <!--Quarta--> 
                     <article class="detalhe-dia detalhe-quarta">
                         <div class="conteudo-prato">
                             <div class="img-prato">
@@ -176,7 +178,7 @@
                             </div>
                         </details>
                     </article>
-                     <!-- Quinta -->
+                      <!--Quinta--> 
                     <article class="detalhe-dia detalhe-quinta">
                         <div class="conteudo-prato">
                             <div class="img-prato">
@@ -210,7 +212,7 @@
                         </details>
                     </article>
 
-                    <!-- Sexta -->
+                     <!--Sexta--> 
                     <article class="detalhe-dia detalhe-sexta">
                         <div class="conteudo-prato">
                             <div class="img-prato">
@@ -247,7 +249,7 @@
                 </div>
             </section>
 
-            <!-- COLUNA 3 (DIREITA): RESUMO & AVISOS -->
+             <!--COLUNA 3 DIREITA: RESUMO & AVISOS--> 
             <aside class="painel-lateral">
                 <h2>Resumo & Avisos</h2>
 
@@ -280,7 +282,7 @@
         </div>
     </main>
 
-    <!-- Script de login -->
+    <!--Script de login--> 
     <script>
         const usuarioSalvo = localStorage.getItem('usuarioLogado');
         const spanNome = document.getElementById('nome-usuario-nav');

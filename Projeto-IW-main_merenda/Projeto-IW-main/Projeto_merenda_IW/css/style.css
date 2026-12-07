@@ -794,3 +794,111 @@ body {
         grid-template-columns: 1fr;
     }
 }
+/* ================= TELA DE PERFIL DO USUÁRIO ================= */
+.link-perfil-nav {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 4px 10px !important;
+    margin: 0 !important;
+}
+
+.layout-perfil {
+    max-width: 1100px;
+    margin: 0 auto 50px;
+    padding: 0 25px;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 25px;
+    align-items: start;
+}
+
+.card-perfil {
+    background-color: var(--bg-container);
+    padding: 28px 24px;
+    border-radius: 22px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+    animation: surgirSuave 0.35s ease;
+}
+
+.perfil-cabecalho {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.avatar-grande {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 12px;
+    border-radius: 50%;
+    background-color: var(--bg-card-ativo);
+    color: var(--branco);
+    font-size: 34px;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 4px solid var(--bg);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+.perfil-cabecalho h2 {
+    font-size: 22px;
+    color: var(--preto);
+    margin-bottom: 4px;
+}
+
+.perfil-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.stat-box {
+    background-color: var(--bg);
+    padding: 12px;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.stat-box strong {
+    display: block;
+    font-size: 18px;
+    color: var(--bg-navbar);
+}
+
+.stat-box span {
+    font-size: 12px;
+    color: #555555;
+}
+
+.form-perfil label {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--preto);
+    margin-bottom: 5px;
+}
+
+.form-perfil input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 2px solid transparent;
+    border-radius: 14px;
+    background-color: var(--bg);
+    font-size: 14px;
+    margin-bottom: 14px;
+    transition: border-color 0.25s ease;
+}
+
+.form-perfil input:focus {
+    outline: none;
+    border-color: var(--bg-card-ativo);
+}
+
+@media (max-width: 850px) {
+    .layout-perfil {
+        grid-template-columns: 1fr;
+    }
+}
