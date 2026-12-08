@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Merenda - Nova Avaliação</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+     <!--Barra de navegação-->
+    <header class="navbar">
+        <nav aria-label="Barra de navegação">
+            <ul class="navbar-list">
+                <li class="navbar-item"><a href="index.html" class="navbar-link">Início</a></li>
+                <li class="navbar-item"><a href="avaliacoes.html" class="navbar-link ativo">Avaliações</a></li>
+            </ul>
+        </nav>
+        <div class="usuario-area">
+            <span id="nome-usuario-nav">Usuário</span>
+            <div class="avatar-circulo" aria-hidden="true"></div>
+            <a href="login.html" id="btn-auth-nav" class="entrar">Entrar</a>
+        </div>  
+    </header>
+
+    <main>
+        <section class="container-nova-avaliacao">
+            <h1>Nova Avaliação</h1>
+            <p>Compartilhe sua opinião sobre a merenda escolar.</p>  
+
+            <form id="form-nova-avaliacao" class="avaliacao-form">
+                <label for="prato">Dia e Prato:</label>
+                <select id="prato" name="prato" required>
+                    <option value="">Selecione o dia da semana</option>
+                    <option value="Segunda-feira • Frango assado">Segunda-feira • Frango assado</option>
+                    <option value="Terça-feira • Arroz Carreteiro">Terça-feira • Arroz carreteiro</option>
+                    <option value="Quarta-feira • Feijoada">Quarta-feira • Feijoada</option>
+                    <option value="Quinta-feira • Peixe frito">Quinta-feira • Peixe frito</option>
+                    <option value="Sexta-feira • Macarrão com salsicha">Sexta-feira • Macarrão com salsicha</option>
+                </select>
+
+                <label for="nota">Nota da Merenda:</label>
+                <select id="nota" name="nota" required>
+                    <option value="">Escolha uma nota</option>
+                    <option value="★★★★★">5 estrelas ★★★★★</option>
+                    <option value="★★★★☆">4 estrelas ★★★★☆</option>
+                    <option value="★★★☆☆">3 estrelas ★★★☆☆</option>
+                    <option value="★★☆☆☆">2 estrelas ★★☆☆☆</option>
+                    <option value="★☆☆☆☆">1 estrela ★☆☆☆☆</option>
+                </select>
+
+                <label for="descricao">Seu Comentário:</label>
+                <textarea id="descricao" name="descricao" rows="4" placeholder="Conte o que achou do sabor, tempero ou quantidade..." required></textarea>
+
+                <div class="botoes-login">
+                    <a href="avaliacoes.html" class="btn-cancelar">Cancelar</a>
+                    <button type="submit" class="btn-animado">Enviar Avaliação</button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+     <!--Script de login e envio da avaliação--> 
+    <script>
+        // Mantém o nome do usuário no topo
+        const usuarioSalvo = localStorage.getItem('usuarioLogado');
+        const spanNome = document.getElementById('nome-usuario-nav');
+        const btnAuth = document.getElementById('btn-auth-nav');
+
+        if (usuarioSalvo) {
+            spanNome.textContent = usuarioSalvo;
+            btnAuth.textContent = 'Sair';
+            btnAuth.href = '#';
+
+            btnAuth.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('usuarioLogado');
+                window.location.reload();
+            });
+        }
+
+        // Salva a nova avaliação ao enviar o formulário
+        const formAvaliacao = document.getElementById('form-nova-avaliacao');
+        formAvaliacao.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const novaAvaliacao = {
+                autor: usuarioSalvo ? usuarioSalvo : 'Aluno(a)',
+                prato: document.getElementById('prato').value,
+                nota: document.getElementById('nota').value,
+                comentario: document.getElementById('descricao').value.trim()
+            };
+
+            // Pega as avaliações já salvas ou cria uma lista vazia
+            const listaSalva = JSON.parse(localStorage.getItem('minhasAvaliacoes')) || [];
+            listaSalva.unshift(novaAvaliacao); // Adiciona no topo
+            localStorage.setItem('minhasAvaliacoes', JSON.stringify(listaSalva));
+
+            // Volta para a tela de avaliações
+            window.location.href = 'avaliacoes.html';
+        });
+         // Carrega avaliações enviadas pelo formulário
+        const listaContainer = document.querySelector('.avaliacoes-list');
+        const avaliacoesSalvas = JSON.parse(localStorage.getItem('minhasAvaliacoes')) || [];
+
+        avaliacoesSalvas.forEach(function(item) {
+            const card = document.createElement('article');
+            card.className = 'avaliacao-item';
+            card.innerHTML = `
+                <div class="avaliacao-cabecalho">
+                    <div class="autor-info">
+                        <div class="avatar-avaliador" aria-hidden="true"></div>
+                        <div>
+                            <h3>${item.autor}</h3>
+                            <span class="prato-avaliado">${item.prato}</span>
+                        </div>
+                    </div>
+                    <span class="estrela">${item.nota}</span>
+                </div>
+                <div class="avaliacao-comentario">
+                    <p>${item.comentario}</p>
+                </div>
+            `;
+            listaContainer.prepend(card);
+        });
+    </script>
+</body>
+</html>

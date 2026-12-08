@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Merenda - Início</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+     <!--Barra de navegação -->
+    <header class="navbar">
+        <nav aria-label="Barra de navegação">
+            <ul class="navbar-list">
+                <li class="navbar-item"><a href="index.html" class="navbar-link ativo">Início</a></li>
+                <li class="navbar-item"><a href="avaliacoes.html" class="navbar-link">Avaliações</a></li>
+            </ul>
+        </nav>
+        <div class="usuario-area">
+            <a href="perfil.html" class="link-perfil-nav">
+                <span id="nome-usuario-nav">Usuário</span>
+                <div class="avatar-circulo" aria-hidden="true"></div>
+            </a>
+            <a href="login.html" id="btn-auth-nav" class="entrar">Entrar</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="container-titulo"> 
+            <h1>Minha Merenda</h1>
+            <p>Sistema Digital de Cardápio e Avaliação Escolar</p>
+        </section>
+
+         <!--Grade principal em 3 colunas Esquerda | Centro | Direita--> 
+        <div class="layout-principal">
+
+             <!--COLUNA 1 ESQUERDA: NUTRIÇÃO & DICAS-->
+            <aside class="painel-lateral">
+                <h2>Nutrição & Dicas</h2>
+
+                <div class="card-lateral">
+                    <span class="etiqueta-info">Dica do Dia</span>
+                    <h3>Prato Colorido</h3>
+                    <p>Inclua sempre saladas e legumes no almoço para ter mais energia nas aulas.</p>
+                </div>
+
+                <div class="card-lateral">
+                    <span class="etiqueta-info">Atenção</span>
+                    <h3>Restrições Alimentares</h3>
+                    <p>Possui alergia ou intolerância? Avise a equipe da cozinha antes de se servir.</p>
+                </div>
+
+                <div class="card-lateral">
+                    <span class="etiqueta-info">Sua Voz</span>
+                    <h3>Avalie a Merenda</h3>
+                    <p>Sua nota ajuda a melhorar o cardápio de toda a escola.</p>
+                    <a href="nova-avaliacao.html" class="btn-animado btn-link btn-full">+ Nova Avaliação</a>
+                </div>
+            </aside>
+
+             <!--COLUNA 2 CENTRO: CARDÁPIO SEMANA-->
+            <section class="cardapio">
+                <h2>Cardápio semanal</h2>
+
+                <input type="radio" name="dia-da-semana" id="segunda" class="dia-radio" checked>
+                <input type="radio" name="dia-da-semana" id="terca" class="dia-radio">
+                <input type="radio" name="dia-da-semana" id="quarta" class="dia-radio">
+                <input type="radio" name="dia-da-semana" id="quinta" class="dia-radio">
+                <input type="radio" name="dia-da-semana" id="sexta" class="dia-radio">
+
+                <div class="painel-container cardapio-tabela">
+                    <label for="segunda" class="dia">Segunda</label>
+                    <label for="terca" class="dia">Terça</label>
+                    <label for="quarta" class="dia">Quarta</label>
+                    <label for="quinta" class="dia">Quinta</label>
+                    <label for="sexta" class="dia">Sexta</label>
+                </div>
+
+                <div class="painel-container detalhes-container">
+                    
+                     <!--Segunda--> 
+                    <article class="detalhe-dia detalhe-segunda">
+                        <div class="conteudo-prato">
+                            <div class="img-prato">
+                                <img src="../imagem/segunda.png" alt="Imagem do cardápio de segunda-feira">
+                            </div>
+                            <div class="texto-prato">
+                                <h3>Segunda-feira</h3>
+                                <p>Arroz, feijão, frango assado, salada de alface e tomate(algumas vezes pode ter batata frita).</p>
+                            </div>
+                        </div>
+
+                        <details>
+                            <summary class="btn-animado">Avalie este prato</summary>
+                            <div class="avaliacao-prato">
+                                <h3>Avalie esta merenda <span class="estrela">★★★★★</span></h3>
+                                <form>
+                                    <label>Escolha uma nota:</label>
+                                    <select>
+                                        <option value="">Escolha uma nota</option>
+                                        <option value="1">1 estrela ★</option>
+                                        <option value="2">2 estrelas ★★</option>
+                                        <option value="3">3 estrelas ★★★</option>
+                                        <option value="4">4 estrelas ★★★★</option>
+                                        <option value="5">5 estrelas ★★★★★</option>
+                                    </select>
+                                    <label>Deixe seu comentário:</label>
+                                    <textarea rows="3" placeholder="Escreva sua opinião..."></textarea>
+                                    <button type="button" class="btn-animado">Enviar avaliação</button>
+                                </form>
+                            </div>
+                        </details>
+                    </article>
+
+                     <!--Terça--> 
+                    <article class="detalhe-dia detalhe-terca">
+                        <div class="conteudo-prato">
+                            <div class="img-prato">
+                                <img src="../imagem/terca.png" alt="Imagem do cardápio de terça-feira">
+                            </div>
+                            <div class="texto-prato">
+                                <h3>Terça-feira</h3>
+                                <p>Arroz carreteiro(arroz temperado, carne, tomate, brócolis e milho).</p>
+                            </div>
+                        </div>
+
+                        <details>
+                            <summary class="btn-animado">Avalie este prato</summary>
+                            <div class="avaliacao-prato">
+                                <h3>Avalie esta merenda <span class="estrela">★★★★★</span></h3>
+                                <form>
+                                    <label>Escolha uma nota:</label>
+                                    <select>
+                                        <option value="">Escolha uma nota</option>
+                                        <option value="1">1 estrela ★</option>
+                                        <option value="2">2 estrelas ★★</option>
+                                        <option value="3">3 estrelas ★★★</option>
+                                        <option value="4">4 estrelas ★★★★</option>
+                                        <option value="5">5 estrelas ★★★★★</option>
+                                    </select>
+                                    <label>Deixe seu comentário:</label>
+                                    <textarea rows="3" placeholder="Escreva sua opinião..."></textarea>
+                                    <button type="button" class="btn-animado">Enviar avaliação</button>
+                                </form>
+                            </div>
+                        </details>
+                    </article>
+
+                     <!--Quarta--> 
+                    <article class="detalhe-dia detalhe-quarta">
+                        <div class="conteudo-prato">
+                            <div class="img-prato">
+                                <img src="../imagem/quarta.png" alt="Imagem do cardápio de quarta-feira">
+                            </div>
+                            <div class="texto-prato">
+                                <h3>Quarta-feira</h3>
+                                <p>Feijoada, arroz, farofa, couve e laranja.</p>
+                            </div>
+                        </div>
+
+                        <details>
+                            <summary class="btn-animado">Avalie este prato</summary>
+                            <div class="avaliacao-prato">
+                                <h3>Avalie esta merenda <span class="estrela">★★★★★</span></h3>
+                                <form>
+                                    <label>Escolha uma nota:</label>
+                                    <select>
+                                        <option value="">Escolha uma nota</option>
+                                        <option value="1">1 estrela ★</option>
+                                        <option value="2">2 estrelas ★★</option>
+                                        <option value="3">3 estrelas ★★★</option>
+                                        <option value="4">4 estrelas ★★★★</option>
+                                        <option value="5">5 estrelas ★★★★★</option>
+                                    </select>
+                                    <label>Deixe seu comentário:</label>
+                                    <textarea rows="3" placeholder="Escreva sua opinião..."></textarea>
+                                    <button type="button" class="btn-animado">Enviar avaliação</button>
+                                </form>
+                            </div>
+                        </details>
+                    </article>
+                      <!--Quinta--> 
+                    <article class="detalhe-dia detalhe-quinta">
+                        <div class="conteudo-prato">
+                            <div class="img-prato">
+                                <img src="../imagem/quinta.png" alt="Imagem do cardápio de quinta-feira">
+                            </div>
+                            <div class="texto-prato">
+                                <h3>Quinta-feira</h3>
+                                <p>Peixe frito, arroz e feijão</p>
+                            </div>
+                        </div>
+
+                        <details>
+                            <summary class="btn-animado">Avalie este prato</summary>
+                            <div class="avaliacao-prato">
+                                <h3>Avalie esta merenda <span class="estrela">★★★★★</span></h3>
+                                <form>
+                                    <label>Escolha uma nota:</label>
+                                    <select>
+                                        <option value="">Escolha uma nota</option>
+                                        <option value="1">1 estrela ★</option>
+                                        <option value="2">2 estrelas ★★</option>
+                                        <option value="3">3 estrelas ★★★</option>
+                                        <option value="4">4 estrelas ★★★★</option>
+                                        <option value="5">5 estrelas ★★★★★</option>
+                                    </select>
+                                    <label>Deixe seu comentário:</label>
+                                    <textarea rows="3" placeholder="Escreva sua opinião..."></textarea>
+                                    <button type="button" class="btn-animado">Enviar avaliação</button>
+                                </form>
+                            </div>
+                        </details>
+                    </article>
+
+                     <!--Sexta--> 
+                    <article class="detalhe-dia detalhe-sexta">
+                        <div class="conteudo-prato">
+                            <div class="img-prato">
+                                <img src="../imagem/sexta.png" alt="Imagem do cardápio de sexta-feira">
+                            </div>
+                            <div class="texto-prato">
+                                <h3>Sexta-feira</h3>
+                                <p>Macarrão com salsicha</p>
+                            </div>
+                        </div>
+
+                        <details>
+                            <summary class="btn-animado">Avalie este prato</summary>
+                            <div class="avaliacao-prato">
+                                <h3>Avalie esta merenda <span class="estrela">★★★★★</span></h3>
+                                <form>
+                                    <label>Escolha uma nota:</label>
+                                    <select>
+                                        <option value="">Escolha uma nota</option>
+                                        <option value="1">1 estrela ★</option>
+                                        <option value="2">2 estrelas ★★</option>
+                                        <option value="3">3 estrelas ★★★</option>
+                                        <option value="4">4 estrelas ★★★★</option>
+                                        <option value="5">5 estrelas ★★★★★</option>
+                                    </select>
+                                    <label>Deixe seu comentário:</label>
+                                    <textarea rows="3" placeholder="Escreva sua opinião..."></textarea>
+                                    <button type="button" class="btn-animado">Enviar avaliação</button>
+                                </form>
+                            </div>
+                        </details>
+                    </article>
+
+                </div>
+            </section>
+
+             <!--COLUNA 3 DIREITA: RESUMO & AVISOS--> 
+            <aside class="painel-lateral">
+                <h2>Resumo & Avisos</h2>
+
+                <div class="card-lateral">
+                    <div class="topo-card-lateral">
+                        <span class="etiqueta-info">Mais Votado</span>
+                        <span class="estrela">4.9 ★</span>
+                    </div>
+                    <h3>Frango Assado com Salada</h3>
+                    <p>Prato favorito dos alunos na última semana.</p>
+                </div>
+
+                <div class="card-lateral">
+                    <span class="etiqueta-info">Refeitório</span>
+                    <h3>Horários de Atendimento</h3>
+                    <ul class="lista-horarios">
+                        <li><span>Manhã:</span> <strong>09h30 - 10h00</strong></li>
+                        <li><span>Almoço:</span> <strong>11h45 - 13h00</strong></li>
+                        <li><span>Tarde:</span> <strong>15h30 - 16h00</strong></li>
+                    </ul>
+                </div>
+
+                <div class="card-lateral card-destaque-verde">
+                    <h3>Opinião dos Alunos</h3>
+                    <p>Confira todas as notas e comentários da semana.</p>
+                    <a href="avaliacoes.html" class="btn-animado btn-link btn-full">Ver Avaliações</a>
+                </div>
+            </aside>
+
+        </div>
+    </main>
+
+    <!--Script de login--> 
+    <script>
+        const usuarioSalvo = localStorage.getItem('usuarioLogado');
+        const spanNome = document.getElementById('nome-usuario-nav');
+        const btnAuth = document.getElementById('btn-auth-nav');
+
+        if (usuarioSalvo) {
+            spanNome.textContent = usuarioSalvo;
+            btnAuth.textContent = 'Sair';
+            btnAuth.href = '#';
+
+            btnAuth.addEventListener('click', function(e) {
+                e.preventDefault();
+                localStorage.removeItem('usuarioLogado');
+                window.location.reload();
+            });
+        }
+    </script>
+</body>
+</html>
