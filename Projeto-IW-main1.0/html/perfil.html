@@ -42,12 +42,13 @@
                 </div>
 
                 <!-- Dados da Sessão -->
+                <!-- Dados Escolares no card esquerdo -->
                 <ul class="dados-escolares">
-                    <li><span>Identificador:</span> <strong id="info-identificador">-</strong></li>
-                    <li><span>Perfil:</span> <strong id="info-perfil">Sem sessão ativa</strong></li>
-                    <li><span>Último acesso:</span> <strong id="info-acesso">-</strong></li>
+                    <li><span>Matrícula (RA):</span> <strong id="info-ra">-</strong></li>
+                    <li><span>Turma:</span> <strong id="info-turma">-</strong></li>
+                    <li><span>Turno:</span> <strong id="info-turno">-</strong></li>
+                    <li><span>Prato Favorito:</span> <strong id="info-prato-favorito">-</strong></li>
                 </ul>
-
                 <!-- Estatísticas de Participação -->
                 <div class="perfil-stats">
                     <div class="stat-box">
@@ -153,6 +154,20 @@
             inputNomeAluno.value = usuarioAtual.nome;
             inputEmailAluno.value = usuarioAtual.email || '';
             btnTrocarConta.textContent = 'Trocar de Conta';
+
+            document.getElementById('info-ra').textContent = usuarioAtual.ra || '-';
+            document.getElementById('info-turma').textContent = usuarioAtual.turma || '-';
+            document.getElementById('info-turno').textContent = usuarioAtual.turno || '-';
+            document.getElementById('info-prato-favorito').textContent = usuarioAtual.pratoFavorito || '-';
+            document.getElementById('obs-saude').value = usuarioAtual.observacoes || '';
+
+            if (Array.isArray(usuarioAtual.restricoes)) {
+                const checkboxes = document.querySelectorAll('.opcoes-alergia input[type="checkbox"]');
+                checkboxes.forEach(function (cb) {
+                    const rotulo = cb.parentElement.textContent.trim();
+                    cb.checked = usuarioAtual.restricoes.includes(rotulo);
+                });
+            }
 
             btnAuth.textContent = 'Sair';
             btnAuth.href = '#';
