@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minha Merenda - Perfil do Usuário</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+    <!-- Barra de navegação -->
+    <header class="navbar">
+        <nav aria-label="Barra de navegação">
+            <ul class="navbar-list">
+                <li class="navbar-item"><a href="index.html" class="navbar-link ativo">Início</a></li>
+                <li class="navbar-item"><a href="avaliacoes.html" class="navbar-link">Avaliações</a></li>
+            </ul>
+        </nav>
+        <div class="usuario-area">
+            <a href="perfil.html" class="link-perfil-nav">
+                <span id="nome-usuario-nav">Usuário</span>
+                <div class="avatar-circulo" aria-hidden="true"></div>
+            </a>
+            <a href="login.html" id="btn-auth-nav" class="entrar">Entrar</a>
+        </div>
+    </header>
+
+    <main>
+        <section class="container-titulo">
+            <h1>Perfil do Usuário</h1>
+            <p>Informações da sua conta, preferências alimentares e histórico de avaliações.</p>
+        </section>
+
+        <!-- Grade principal em 2 colunas -->
+        <div class="layout-perfil">
+
+            <!-- COLUNA ESQUERDA: RESUMO DO USUÁRIO -->
+            <aside class="card-perfil">
+                <div class="perfil-cabecalho">
+                    <div class="avatar-grande" id="avatar-iniciais">--</div>
+                    <h2 id="nome-perfil">Usuário não logado</h2>
+                    <span class="etiqueta-info" id="status-conta">Visitante</span>
+                </div>
+
+                <!-- Dados da Sessão -->
+                <ul class="dados-escolares">
+                    <li><span>Identificador:</span> <strong id="info-identificador">-</strong></li>
+                    <li><span>Perfil:</span> <strong id="info-perfil">Sem sessão ativa</strong></li>
+                    <li><span>Último acesso:</span> <strong id="info-acesso">-</strong></li>
+                </ul>
+
+                <!-- Estatísticas de Participação -->
+                <div class="perfil-stats">
+                    <div class="stat-box">
+                        <strong id="stat-avaliacoes">0</strong>
+                        <span>Avaliações</span>
+                    </div>
+                    <div class="stat-box">
+                        <strong id="stat-media">-</strong>
+                        <span>Média Dadas</span>
+                    </div>
+                </div>
+
+                <a href="login.html" class="btn-cancelar btn-full" id="btn-trocar-conta">Fazer Login</a>
+            </aside>
+
+            <!-- COLUNA DIREITA: CONFIGURAÇÕES, SAÚDE E HISTÓRICO -->
+            <section class="coluna-direita-perfil">
+
+                <!-- Bloco 1: Editar Informações e Restrições Alimentares -->
+                <div class="bloco-perfil">
+                    <h2>Informações Pessoais & Restrições Alimentares</h2>
+                    <form class="form-perfil" id="form-perfil">
+                        <div class="grade-form-2col">
+                            <div>
+                                <label for="nome-aluno">Nome / Usuário:</label>
+                                <input type="text" id="nome-aluno" placeholder="Faça login para preencher">
+                            </div>
+                            <div>
+                                <label for="email-aluno">E-mail:</label>
+                                <input type="email" id="email-aluno" placeholder="Faça login para preencher">
+                            </div>
+                        </div>
+
+                        <label>Possui alguma restrição ou alergia alimentar?</label>
+                        <div class="opcoes-alergia">
+                            <label class="check-item"><input type="checkbox"> Intolerância à Lactose</label>
+                            <label class="check-item"><input type="checkbox"> Alergia a Glúten</label>
+                            <label class="check-item"><input type="checkbox"> Vegetariano</label>
+                            <label class="check-item"><input type="checkbox"> Nenhuma restrição</label>
+                        </div>
+
+                        <label for="obs-saude">Observações adicionais para a cozinha:</label>
+                        <input type="text" id="obs-saude" placeholder="Ex: Alergia a frutos do mar, amendoim...">
+
+                        <button type="submit" class="btn-animado">Salvar Preferências</button>
+                    </form>
+                </div>
+
+                <!-- Bloco 2: Histórico Recente do Usuário -->
+                <div class="bloco-perfil">
+                    <div class="topo-avaliacoes">
+                        <h2>Minhas Últimas Avaliações</h2>
+                        <a href="nova-avaliacao.html" class="btn-animado btn-link">+ Nova Avaliação</a>
+                    </div>
+
+                    <div class="avaliacoes-list" id="historico-usuario">
+                        <p id="mensagem-sem-avaliacoes">Faça login e envie uma avaliação para ver o seu histórico aqui.</p>
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        const nomeSalvoSimples = localStorage.getItem('usuarioLogado');
+        const dadosSalvosObj = JSON.parse(localStorage.getItem('dadosUsuarioLogado'));
+
+        const spanNomeNav = document.getElementById('nome-usuario-nav');
+        const btnAuth = document.getElementById('btn-auth-nav');
+        const nomePerfil = document.getElementById('nome-perfil');
+        const statusConta = document.getElementById('status-conta');
+        const avatarIniciais = document.getElementById('avatar-iniciais');
+        const infoIdentificador = document.getElementById('info-identificador');
+        const infoPerfil = document.getElementById('info-perfil');
+        const infoAcesso = document.getElementById('info-acesso');
+        const inputNomeAluno = document.getElementById('nome-aluno');
+        const inputEmailAluno = document.getElementById('email-aluno');
+        const btnTrocarConta = document.getElementById('btn-trocar-conta');
+
+        function obterIniciais(nome) {
+            const partes = nome.trim().split(/\s+/).filter(Boolean);
+            if (partes.length === 0) return '--';
+            if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
+            return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
+        }
+
+        const usuarioAtual = dadosSalvosObj || (nomeSalvoSimples ? {
+            nome: nomeSalvoSimples,
+            email: '',
+            loginEm: 'Hoje'
+        } : null);
+
+        if (usuarioAtual && usuarioAtual.nome) {
+            spanNomeNav.textContent = usuarioAtual.nome;
+            nomePerfil.textContent = usuarioAtual.nome;
+            statusConta.textContent = 'Sessão Ativa';
+            avatarIniciais.textContent = obterIniciais(usuarioAtual.nome);
+            infoIdentificador.textContent = usuarioAtual.nome;
+            infoPerfil.textContent = 'Usuário Autenticado';
+            infoAcesso.textContent = usuarioAtual.loginEm || 'Hoje';
+            inputNomeAluno.value = usuarioAtual.nome;
+            inputEmailAluno.value = usuarioAtual.email || '';
+            btnTrocarConta.textContent = 'Trocar de Conta';
+
+            btnAuth.textContent = 'Sair';
+            btnAuth.href = '#';
+            btnAuth.addEventListener('click', function (e) {
+                e.preventDefault();
+                localStorage.removeItem('usuarioLogado');
+                localStorage.removeItem('dadosUsuarioLogado');
+                window.location.reload();
+            });
+
+            // Exibe avaliações salvas desse usuário, se existirem
+            const todasAvaliacoes = JSON.parse(localStorage.getItem('minhasAvaliacoes')) || [];
+            const doUsuario = todasAvaliacoes.filter(function (av) {
+                return av.autor === usuarioAtual.nome;
+            });
+
+            document.getElementById('stat-avaliacoes').textContent = String(doUsuario.length);
+
+            if (doUsuario.length > 0) {
+                const containerHist = document.getElementById('historico-usuario');
+                containerHist.innerHTML = '';
+
+                doUsuario.forEach(function (item) {
+                    const card = document.createElement('article');
+                    card.className = 'avaliacao-subcard';
+
+                    const cab = document.createElement('div');
+                    cab.className = 'avaliacao-cabecalho';
+
+                    const pratoSpan = document.createElement('span');
+                    pratoSpan.className = 'prato-avaliado';
+                    pratoSpan.textContent = item.prato || '';
+
+                    const estrelaSpan = document.createElement('span');
+                    estrelaSpan.className = 'estrela';
+                    estrelaSpan.textContent = item.nota || '';
+
+                    const p = document.createElement('p');
+                    p.textContent = item.comentario || '';
+
+                    cab.appendChild(pratoSpan);
+                    cab.appendChild(estrelaSpan);
+                    card.appendChild(cab);
+                    card.appendChild(p);
+                    containerHist.appendChild(card);
+                });
+            }
+        }
+    </script>
+</body>
+</html>
